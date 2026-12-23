@@ -1,75 +1,91 @@
-# React + TypeScript + Vite
+# Pokédex
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Pokédex web application built with React and TypeScript, using the [PokéAPI](https://pokeapi.co/) as its data source.
 
-Currently, two official plugins are available:
+This project is a hands-on exercise to practice modern frontend development, improve React and TypeScript skills, and apply software engineering best practices.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- **React** — UI development
+- **TypeScript** — Static typing
+- **Vite** — Development environment and build tool
+- **CSS** — Styling
+- **PokéAPI** — Pokémon data source
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Planned Features
 
-## Expanding the ESLint configuration
+The initial version (MVP) aims to include:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Browse a list of Pokémon.
+- Display Pokémon images, names, and Pokédex numbers.
+- Search Pokémon by name or number.
+- View detailed Pokémon information, including types and stats.
+- Handle loading, error, and empty states.
+- Responsive layout for different screen sizes.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Project Structure
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+src/
+├── assets/
+├── components/
+├── features/
+│   └── pokemon/
+│       ├── components/
+│       ├── hooks/
+│       ├── services/
+│       └── types/
+├── styles/
+├── App.tsx
+└── main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+The project follows a feature-oriented structure to keep domain-specific logic and components organized while allowing shared UI components to be reused across the application.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Getting Started
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Prerequisites
 
+- Node.js
+- npm
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone <repository-url>
+cd pokemon-pokedex
 ```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Build the application:
+
+```bash
+npm run build
+```
+
+## Project Status
+
+**In Development**
+
+This project is currently in its initial setup phase. Features will be implemented incrementally as part of the learning and development process.
+
+## Data Source
+
+Pokémon data is provided by [PokéAPI](https://pokeapi.co/).
+
+## License
+
+This project is intended for educational and portfolio purposes.
